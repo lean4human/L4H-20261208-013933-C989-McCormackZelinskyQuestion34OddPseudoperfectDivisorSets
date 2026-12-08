@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-013933-C989-McCormackZelinskyQuestion34OddPseudoperfectDivisorSets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist an odd primitive non-deficient positive integer $n$ and a pseudoperfect divisor set $S_1$ for $n$ such that $1\\in S_1$ and $A(S_1,n)>C(S_1,n)$?",
+          "title": "McCormack and Zelinsky’s Question 34 on odd primitive non-deficient numbers and pseudoperfect divisor sets",
+          "value": "The question tests whether the strict weighted totient comparison A > C can occur for an odd primitive non-deficient number when the divisor set contains 1. The authors give near examples showing the significance of both oddness and the membership condition."
+        },
+        "zh": {
+          "statement": "是否存在一个奇的原始非亏正整数 $n$ 及其伪完全因数集 $S_1$，使得 $1\\in S_1$ 且 $A(S_1,n)>C(S_1,n)$？",
+          "title": "McCormack 与 Zelinsky 问题 34：奇原始非亏整数与伪完全因数集",
+          "value": "本题考察奇原始非亏整数的伪完全因数集包含 1 时，欧拉函数的两种加权量能否满足严格不等式 $A>C$。论文给出的相近例子分别说明奇性与集合含 1 的条件为何重要。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tim McCormack",
+          "Joshua Zelinsky"
+        ],
+        "locator": "arXiv:2312.11661v4, §4, Question 34, printed p. 15. The weights are equations (12) and (14), printed p. 14. The same question appears as Question 35 in v1.",
+        "path": "README.md",
+        "prior_credit": "McCormack and Zelinsky pose the question and give an even primitive non-deficient example n = 272 with 1 in its set, and an odd primitive non-deficient example n = 1575 whose set omits 1. Trureturing contributors give a full Lean refutation in PR #31882, building on preregistration #31860. The cited result establishes A < C for every odd n with a positive-divisor subset of sum 2n containing 1.",
+        "revision": "cba060852ea9acda9b90516d0f83cf77b26c83df",
+        "sha256": "c76689c921c10c6e64a517d1abc21ea0765b7880c7744ee94072966aab28f9df"
+      },
+      "state": "preparing",
+      "target_digest": "30a00f74622b2f9234dc1729dd6f949197fdec4627f9e1ae6300dda9cd7fd71c"
+    }
+  }
 }
