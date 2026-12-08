@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 excluded, n=1 cannot be nondeficient, equality is excluded.",
+      "clause": "existence",
+      "conclusion": "The real strict inequality C(S,n)<A(S,n) is exactly the paper’s strict A(S1,n)>C(S1,n), so equality is excluded.",
+      "definitions": "Uses exactly Q34's S1, primitive non-deficiency and weights.",
+      "dependencies": "Uses the three frozen definitions.",
+      "hypotheses": "Odd n, primitive non-deficiency, S subset positive divisors with 1 and sum 2n.",
+      "nonvacuity": "The n=945 set of sum 1890 has 1 and meets primitive non-deficiency before the inequality test.",
+      "quantifiers": "Both n and S are existentially quantified, with n a positive natural number by Odd n.",
+      "scope_and_credit": "The whole v4 Q34 and v1 Q35, retaining the positive question for a later disproof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Perfect n is allowed. Proper divisors exclude n and zero.",
+      "clause": "primitive-nondeficiency",
+      "conclusion": "The two conjuncts express non-deficiency and proper-divisor deficiency.",
+      "definitions": "sigma 1 gives sum of divisors. Source p. 20 defines primitive non-deficiency explicitly, resolving erroneous h formulas on p. 8.",
+      "dependencies": "Mathlib ArithmeticFunction.sigma and Nat.divisors.",
+      "hypotheses": "2*n≤sigma(n); for all d in n.divisors with d<n, sigma(d)<2*d.",
+      "nonvacuity": "For n=945, sigma(n)=1920 and all proper divisors are deficient.",
+      "quantifiers": "Universal quantification over positive proper divisors of the existential n.",
+      "scope_and_credit": "Full original primitivity retained although the later refutation does not use it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty or singleton {1} cannot attain 2n; distinct members by Finset.",
+      "clause": "divisor-sum",
+      "conclusion": "The constraints reproduce the divisor-set condition in Q34.",
+      "definitions": "S1 sums to 2n, with n permitted. The printed S1 union {n} typo is S0 union {n}. On the odd primitive domain, sigma(n)<3n as explained in the completeness argument, so n is in S and S minus n supplies a pseudoperfect witness.",
+      "dependencies": "Nat.divisors, Finset and natural sum.",
+      "hypotheses": "S⊆n.divisors, 1∈S and sum 2n; no complementary closure.",
+      "nonvacuity": "The n=945 set excluding 3 and 27 satisfies all three conditions.",
+      "quantifiers": "S existential finite subset of the positive divisors of n.",
+      "scope_and_credit": "§2 p. 5 and §4 Q34. The examples with n=78 and 1575 have sums 2n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "phi(1)=1, log(1)=0; no zero divisor or denominator.",
+      "clause": "weight-A",
+      "conclusion": "Real-valued A used as right operand of the strict comparison.",
+      "definitions": "Equation (12), d/(2n) times log(phi(d)), with real arithmetic.",
+      "dependencies": "Nat.totient, real cast, Real.log.",
+      "hypotheses": "The positive n and positive divisors d give a positive denominator and a positive totient argument.",
+      "nonvacuity": "Sum 2n ensures normalized weights summing to one.",
+      "quantifiers": "The finite sum ranges over every element d of the existentially quantified divisor set S.",
+      "scope_and_credit": "This weight is precisely equation (12) on printed page 14 of arXiv:2312.11661v4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "1 contributes phi(n)/2 to a positive sum, enabling real log.",
+      "clause": "weight-C",
+      "conclusion": "Real-valued C is left operand of strict comparison.",
+      "definitions": "Equation (14), log of sum phi(n/d)/(2d). n/d is exact natural division by divisor membership.",
+      "dependencies": "Nat.totient, Nat division, real cast and Real.log.",
+      "hypotheses": "Positive d and n; phi(n/d)>0; S contains 1.",
+      "nonvacuity": "The term d=1 alone guarantees positive log argument.",
+      "quantifiers": "The finite sum ranges over every element d of the existentially quantified divisor set S before the real logarithm is applied.",
+      "scope_and_credit": "Exact equation (14), p. 14, no complement symmetry imposed.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f0b318a65bc7c36f3e1c80e5d0c6512956a1e5bf2f6e376518c901c431055c6c",
+  "repository": "lean4human/L4H-20261208-013933-C989-McCormackZelinskyQuestion34OddPseudoperfectDivisorSets",
+  "reviewer_operation": "site-review-82kQbz1MtqABCrBd13-Mm4KZSPp-cQRopAo2ZgYGvzc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete existence question in arXiv:2312.11661v4 §4, printed p. 15, Q34 (verbatim same question in v1 §4 Q35, 18 Dec 2023) asks for odd primitive non-deficient n pseudoperfect with S1, 1 in S1, and A(S1,n)>C(S1,n). The §2 p. 5 S1 definition is a finite subset of all positive divisors of n of sum 2n, with n permitted. The sentence constructing S1 from S0 has a letter error: S0 union {n} gives S1. The paper defines h(n)=sigma(n)/n on p. 3, so read the erroneous primitive non-deficiency formula in §3 using the explicit definition on p. 20 just after Conjecture 48: not deficient and no non-deficient proper divisors. Equations (12) and (14) on p. 14 are exactly the two displayed weights. Odd n implies n>0. Nat.divisors contains positive divisors, d<n picks the proper divisors, sigma 1 is their positive-divisor sum when evaluated at each argument. Finset supplies set semantics. S has exact sum 2*n and contains 1. No complementary closure condition appears in Q34. For an odd primitive non-deficient n, n>1 and for any prime p|n, h(n) ≤ (p/(p−1))h(n/p) < 3 because p≥3 and n/p is deficient. Hence sigma(n)−n<2n, so S1 of sum 2n must contain n and deleting n yields an S0 with sum n. The separate pseudoperfect condition is therefore automatic in this target's domain. Natural n/d is exact for positive divisors. The §2 typo is resolved by the definitions and by the source examples (n=78 gives sum 156 and n=1575 gives sum 3150). The positive existential proposition asserts q34WeightC S n < q34WeightA S n over real numbers, exactly strict A>C. The original Q34 is an open question in v4. The frozen target keeps the full existential proposition, and later work in trureturing is a refutation. Fixed commit 5946c2135a8058501e3e5253290a7f766ae1443c contains odd_weight_reverse with A<C under oddness, S⊆divisors, 1∈S, sum 2n, and result : ¬ claim. This stronger inequality omits primitiveness only in the theorem, while the frozen question retains it. Authors and question versions are independently verified, and PR #31882 credits trureturing contributors.",
+  "source_digest": "c76689c921c10c6e64a517d1abc21ea0765b7880c7744ee94072966aab28f9df",
+  "target_id": "proposition"
+}

@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist an odd primitive non-deficient positive integer $n$ and a pseudoperfect divisor set $S_1$ for $n$ such that $1\\in S_1$ and $A(S_1,n)>C(S_1,n)$?",
+      "id": "existence",
+      "lean_fragment": "∃ n : ℕ, Odd n ∧ q34PrimitiveNonDeficient n ∧\n    ∃ S : Finset ℕ, S ⊆ n.divisors ∧ 1 ∈ S ∧\n      (∑ d ∈ S, d) = 2 * n ∧ q34WeightC S n < q34WeightA S n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Primitive non-deficiency means $\\sigma(n)\\ge 2n$ and $\\sigma(d)<2d$ for every positive proper divisor $d$ of $n$.",
+      "id": "primitive-nondeficiency",
+      "lean_fragment": "2 * n ≤ ArithmeticFunction.sigma 1 n ∧\n    ∀ d ∈ n.divisors, d < n → ArithmeticFunction.sigma 1 d < 2 * d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The paper’s $S_1$ is a subset of the positive divisors of $n$ of sum $2n$, with $n$ allowed as a member. No closure under $d\\mapsto n/d$ is required.",
+      "id": "divisor-sum",
+      "lean_fragment": "S ⊆ n.divisors ∧ 1 ∈ S ∧\n      (∑ d ∈ S, d) = 2 * n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A(S_1,n)=\\sum_{d\\in S_1}\\frac{d}{2n}\\log\\varphi(d)",
+      "id": "weight-A",
+      "lean_fragment": "∑ d ∈ S, (d : ℝ) / (2 * n) * Real.log (Nat.totient d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C(S_1,n)=\\log\\!\\left(\\sum_{d\\in S_1}\\frac{\\varphi(n/d)}{2d}\\right).",
+      "id": "weight-C",
+      "lean_fragment": "Real.log (∑ d ∈ S, (Nat.totient (n / d) : ℝ) / (2 * d))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cba060852ea9acda9b90516d0f83cf77b26c83df",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement formalizes the existence question with the exact weighting and divisor conditions. A later stronger universal reverse inequality answers it negatively.",
+      "credit": "Tim McCormack and Joshua Zelinsky posed the question in 2023 (v1 Q35); v4 Q34 appeared on 14 September 2026. Their examples motivate the question. Trureturing contributors' later refutation is recorded in #31882 and the fixed Lean declaration result.",
+      "motivation": "The even primitive non-deficient example 272 satisfies the strict inequality with 1 in S1, while the odd example 1575 omits 1. Q34 asks whether all restrictions can hold together.",
+      "statement": "Does there exist an odd primitive non-deficient positive integer $n$ and a pseudoperfect divisor set $S_1$ for $n$ such that $1\\in S_1$ and $A(S_1,n)>C(S_1,n)$?",
+      "title": "McCormack and Zelinsky’s Question 34 on odd primitive non-deficient numbers and pseudoperfect divisor sets"
+    },
+    "zh": {
+      "contribution": "冻结题面形式化完整的存在性问题，保留原文加权量及因数集条件。上游更强的严格反向不等式给出否定答案。",
+      "credit": "Tim McCormack 与 Joshua Zelinsky 于 2023 年初版提出该问题（v1 Q35），2026 年 9 月 14 日的 v4 编为 Q34。原作者给出相近例子。Trureturing 贡献者在 #31882 记录完整形式化否证，固定提交中的 result 为否证声明。",
+      "motivation": "论文给出的偶数原始非亏例 272 含 1 且满足 A>C，奇数例 1575 的 S₁ 则不含 1。本题询问能否同时满足全部限制。",
+      "statement": "是否存在一个奇的原始非亏正整数 $n$ 及其伪完全因数集 $S_1$，使得 $1\\in S_1$ 且 $A(S_1,n)>C(S_1,n)$？",
+      "title": "McCormack 与 Zelinsky 问题 34：奇原始非亏整数与伪完全因数集"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-013933-C989-McCormackZelinskyQuestion34OddPseudoperfectDivisorSets",
+  "review_scope": {
+    "boundary_cases": "Odd n excludes zero, n=1 fails non-deficiency and the sum condition. Positive divisors and n/d are nonzero, hence all totients and log arguments are positive. Sum 2n with 1 in S forces additional members. Equality A=C would fail the strict target. The source's even n=272 and odd n=1575 examples validate the two separate restrictions.",
+    "correspondence": {
+      "conclusion": "The positive existential proposition asserts q34WeightC S n < q34WeightA S n over real numbers, exactly strict A>C.",
+      "correspondence": "For an odd primitive non-deficient n, n>1 and for any prime p|n, h(n) ≤ (p/(p−1))h(n/p) < 3 because p≥3 and n/p is deficient. Hence sigma(n)−n<2n, so S1 of sum 2n must contain n and deleting n yields an S0 with sum n. The separate pseudoperfect condition is therefore automatic in this target's domain. Natural n/d is exact for positive divisors. The §2 typo is resolved by the definitions and by the source examples (n=78 gives sum 156 and n=1575 gives sum 3150).",
+      "definitions": "The §2 p. 5 S1 definition is a finite subset of all positive divisors of n of sum 2n, with n permitted. The sentence constructing S1 from S0 has a letter error: S0 union {n} gives S1. The paper defines h(n)=sigma(n)/n on p. 3, so read the erroneous primitive non-deficiency formula in §3 using the explicit definition on p. 20 just after Conjecture 48: not deficient and no non-deficient proper divisors. Equations (12) and (14) on p. 14 are exactly the two displayed weights.",
+      "hypotheses": "Odd n implies n>0. Nat.divisors contains positive divisors, d<n picks the proper divisors, sigma 1 is their positive-divisor sum when evaluated at each argument. Finset supplies set semantics. S has exact sum 2*n and contains 1. No complementary closure condition appears in Q34.",
+      "reviewer": "site-review-82kQbz1MtqABCrBd13-Mm4KZSPp-cQRopAo2ZgYGvzc",
+      "scope": "The original Q34 is an open question in v4. The frozen target keeps the full existential proposition, and later work in trureturing is a refutation. Fixed commit 5946c2135a8058501e3e5253290a7f766ae1443c contains odd_weight_reverse with A<C under oddness, S⊆divisors, 1∈S, sum 2n, and result : ¬ claim. This stronger inequality omits primitiveness only in the theorem, while the frozen question retains it. Authors and question versions are independently verified, and PR #31882 credits trureturing contributors.",
+      "source_statement": "The complete existence question in arXiv:2312.11661v4 §4, printed p. 15, Q34 (verbatim same question in v1 §4 Q35, 18 Dec 2023) asks for odd primitive non-deficient n pseudoperfect with S1, 1 in S1, and A(S1,n)>C(S1,n)."
+    },
+    "dependencies": "The frozen target imports Mathlib.Analysis.SpecialFunctions.Log.Basic, Mathlib.NumberTheory.ArithmeticFunction.Misc and Mathlib.Data.Nat.Totient. It uses only natural divisors/sigma/totient and real logs, with no hypotheses imported from trureturing. The fixed target digest is checked against the immutable repository bytes and reviewer context.",
+    "domains": "Positive integers are represented by natural n with Odd n and divisor membership, finite subsets by Finset ℕ, and the two functions by real-valued expressions using natural division inside totient.",
+    "nonvacuity": "For n=945, the set of all divisors except 3 and 27 has sum 1890 and contains 1. The number is odd, sigma(n)=1920 and each proper divisor is deficient. Thus the domain and the divisor-set hypotheses are realizable before the strict inequality is imposed.",
+    "preparer": "site-publication-cba060852ea9acda9b90516d0f83cf77b26c83df",
+    "reviewer": "site-review-82kQbz1MtqABCrBd13-Mm4KZSPp-cQRopAo2ZgYGvzc",
+    "source_sha256": "c76689c921c10c6e64a517d1abc21ea0765b7880c7744ee94072966aab28f9df",
+    "target_digest": "30a00f74622b2f9234dc1729dd6f949197fdec4627f9e1ae6300dda9cd7fd71c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tim McCormack",
+      "Joshua Zelinsky"
+    ],
+    "locator": "arXiv:2312.11661v4, §4, Question 34, printed p. 15. The weights are equations (12) and (14), printed p. 14. The same question appears as Question 35 in v1.",
+    "path": "README.md",
+    "prior_credit": "McCormack and Zelinsky pose the question and give an even primitive non-deficient example n = 272 with 1 in its set, and an odd primitive non-deficient example n = 1575 whose set omits 1. Trureturing contributors give a full Lean refutation in PR #31882, building on preregistration #31860. The cited result establishes A < C for every odd n with a positive-divisor subset of sum 2n containing 1.",
+    "revision": "cba060852ea9acda9b90516d0f83cf77b26c83df",
+    "sha256": "c76689c921c10c6e64a517d1abc21ea0765b7880c7744ee94072966aab28f9df"
+  },
+  "source_digest": "c76689c921c10c6e64a517d1abc21ea0765b7880c7744ee94072966aab28f9df",
+  "sources": {
+    "README.md": {
+      "sha256": "c76689c921c10c6e64a517d1abc21ea0765b7880c7744ee94072966aab28f9df"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Log.Basic\nimport Mathlib.NumberTheory.ArithmeticFunction.Misc\nimport Mathlib.Data.Nat.Totient\n\nopen scoped BigOperators\n\n/-- A non-deficient natural number whose positive proper divisors are deficient. -/\ndef q34PrimitiveNonDeficient (n : ℕ) : Prop :=\n  2 * n ≤ ArithmeticFunction.sigma 1 n ∧\n    ∀ d ∈ n.divisors, d < n → ArithmeticFunction.sigma 1 d < 2 * d\n\n/-- McCormack and Zelinsky, equation (12). -/\nnoncomputable def q34WeightA (S : Finset ℕ) (n : ℕ) : ℝ :=\n  ∑ d ∈ S, (d : ℝ) / (2 * n) * Real.log (Nat.totient d)\n\n/-- McCormack and Zelinsky, equation (14). -/\nnoncomputable def q34WeightC (S : Finset ℕ) (n : ℕ) : ℝ :=\n  Real.log (∑ d ∈ S, (Nat.totient (n / d) : ℝ) / (2 * d))\n\n/-- McCormack and Zelinsky, arXiv:2312.11661v4, Question 34. -/\ndef wishpool_target_prop : Prop :=\n  ∃ n : ℕ, Odd n ∧ q34PrimitiveNonDeficient n ∧\n    ∃ S : Finset ℕ, S ⊆ n.divisors ∧ 1 ∈ S ∧\n      (∑ d ∈ S, d) = 2 * n ∧ q34WeightC S n < q34WeightA S n\n",
+    "state": "preparing",
+    "target_digest": "30a00f74622b2f9234dc1729dd6f949197fdec4627f9e1ae6300dda9cd7fd71c"
+  },
+  "target_id": "proposition"
+}
