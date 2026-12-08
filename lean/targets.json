@@ -24,6 +24,30 @@
           "value": "本题考察奇原始非亏整数的伪完全因数集包含 1 时，欧拉函数的两种加权量能否满足严格不等式 $A>C$。论文给出的相近例子分别说明奇性与集合含 1 的条件为何重要。"
         }
       },
+      "review": {
+        "boundary_cases": "Odd n excludes zero, n=1 fails non-deficiency and the sum condition. Positive divisors and n/d are nonzero, hence all totients and log arguments are positive. Sum 2n with 1 in S forces additional members. Equality A=C would fail the strict target. The source's even n=272 and odd n=1575 examples validate the two separate restrictions.",
+        "correspondence": {
+          "conclusion": "The positive existential proposition asserts q34WeightC S n < q34WeightA S n over real numbers, exactly strict A>C.",
+          "correspondence": "For an odd primitive non-deficient n, n>1 and for any prime p|n, h(n) ≤ (p/(p−1))h(n/p) < 3 because p≥3 and n/p is deficient. Hence sigma(n)−n<2n, so S1 of sum 2n must contain n and deleting n yields an S0 with sum n. The separate pseudoperfect condition is therefore automatic in this target's domain. Natural n/d is exact for positive divisors. The §2 typo is resolved by the definitions and by the source examples (n=78 gives sum 156 and n=1575 gives sum 3150).",
+          "definitions": "The §2 p. 5 S1 definition is a finite subset of all positive divisors of n of sum 2n, with n permitted. The sentence constructing S1 from S0 has a letter error: S0 union {n} gives S1. The paper defines h(n)=sigma(n)/n on p. 3, so read the erroneous primitive non-deficiency formula in §3 using the explicit definition on p. 20 just after Conjecture 48: not deficient and no non-deficient proper divisors. Equations (12) and (14) on p. 14 are exactly the two displayed weights.",
+          "hypotheses": "Odd n implies n>0. Nat.divisors contains positive divisors, d<n picks the proper divisors, sigma 1 is their positive-divisor sum when evaluated at each argument. Finset supplies set semantics. S has exact sum 2*n and contains 1. No complementary closure condition appears in Q34.",
+          "reviewer": "site-review-82kQbz1MtqABCrBd13-Mm4KZSPp-cQRopAo2ZgYGvzc",
+          "scope": "The original Q34 is an open question in v4. The frozen target keeps the full existential proposition, and later work in trureturing is a refutation. Fixed commit 5946c2135a8058501e3e5253290a7f766ae1443c contains odd_weight_reverse with A<C under oddness, S⊆divisors, 1∈S, sum 2n, and result : ¬ claim. This stronger inequality omits primitiveness only in the theorem, while the frozen question retains it. Authors and question versions are independently verified, and PR #31882 credits trureturing contributors.",
+          "source_statement": "The complete existence question in arXiv:2312.11661v4 §4, printed p. 15, Q34 (verbatim same question in v1 §4 Q35, 18 Dec 2023) asks for odd primitive non-deficient n pseudoperfect with S1, 1 in S1, and A(S1,n)>C(S1,n)."
+        },
+        "dependencies": "The frozen target imports Mathlib.Analysis.SpecialFunctions.Log.Basic, Mathlib.NumberTheory.ArithmeticFunction.Misc and Mathlib.Data.Nat.Totient. It uses only natural divisors/sigma/totient and real logs, with no hypotheses imported from trureturing. The fixed target digest is checked against the immutable repository bytes and reviewer context.",
+        "domains": "Positive integers are represented by natural n with Odd n and divisor membership, finite subsets by Finset ℕ, and the two functions by real-valued expressions using natural division inside totient.",
+        "evidence": {
+          "audit_sha256": "cb4022e96168dfe0c7a2a9c31d9e3d769f3e996f5c04a603eb2d7487f7425308",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f0b318a65bc7c36f3e1c80e5d0c6512956a1e5bf2f6e376518c901c431055c6c"
+        },
+        "nonvacuity": "For n=945, the set of all divisors except 3 and 27 has sum 1890 and contains 1. The number is odd, sigma(n)=1920 and each proper divisor is deficient. Thus the domain and the divisor-set hypotheses are realizable before the strict inequality is imposed.",
+        "preparer": "site-publication-cba060852ea9acda9b90516d0f83cf77b26c83df",
+        "reviewer": "site-review-82kQbz1MtqABCrBd13-Mm4KZSPp-cQRopAo2ZgYGvzc",
+        "source_sha256": "c76689c921c10c6e64a517d1abc21ea0765b7880c7744ee94072966aab28f9df",
+        "target_digest": "30a00f74622b2f9234dc1729dd6f949197fdec4627f9e1ae6300dda9cd7fd71c"
+      },
       "source": {
         "authors": [
           "Tim McCormack",
@@ -35,7 +59,7 @@
         "revision": "cba060852ea9acda9b90516d0f83cf77b26c83df",
         "sha256": "c76689c921c10c6e64a517d1abc21ea0765b7880c7744ee94072966aab28f9df"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "30a00f74622b2f9234dc1729dd6f949197fdec4627f9e1ae6300dda9cd7fd71c"
     }
   }
